@@ -1,0 +1,826 @@
+/* ==========================================================
+   Joyride — brick-built sunny meadow and the couple
+   ========================================================== */
+
+:root {
+  --lawn: 32vh;
+  --h: min(48vh, 52vw);        /* his height */
+  --girl-ratio: 0.86;          /* she is shorter */
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #5fb0f0;
+}
+
+/* ---------- Scene / sky ---------- */
+.scene {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    #2a84dc 0%,
+    #4499e8 28%,
+    #6fb5f2 55%,
+    #a6d6fa 78%,
+    #d8f0ff 100%);
+}
+
+/* round brick sun (4-stud round plate) */
+.sun {
+  position: absolute;
+  top: 7vh;
+  right: 9vw;
+  width: clamp(70px, 9vw, 130px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.sun svg { position: relative; display: block; width: 100%; height: 100%; }
+.sun-glow {
+  position: absolute;
+  inset: -110%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 190, .75) 0 18%, rgba(255, 240, 170, .25) 38%, transparent 65%);
+  animation: sunGlow 5s ease-in-out infinite;
+}
+@keyframes sunGlow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.06); opacity: .85; }
+}
+
+/* ---------- Brick clouds ---------- */
+.clouds { position: absolute; inset: 0; pointer-events: none; }
+.cloud {
+  position: absolute;
+  left: 0;
+  filter: drop-shadow(0 8px 10px rgba(30, 90, 160, .14));
+  animation: cloudDrift var(--d, 120s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+.cloud svg { display: block; width: 100%; height: auto; }
+@keyframes cloudDrift {
+  from { transform: translateX(-30vw); }
+  to   { transform: translateX(110vw); }
+}
+
+/* ---------- Brick hills + trees ---------- */
+.hills {
+  position: absolute;
+  left: 0; right: 0;
+  width: 100%;
+}
+.hills.back  { bottom: calc(var(--lawn) - 2px); height: 17vh; }
+.hills.front { bottom: calc(var(--lawn) - 2px); height: 10vh; }
+
+.trees { position: absolute; inset: 0; pointer-events: none; }
+.tree {
+  position: absolute;
+  bottom: calc(var(--lawn) - 1.5vh);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 4px rgba(20, 70, 20, .2));
+}
+
+/* ---------- Studded baseplate lawn ---------- */
+.lawn {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: var(--lawn);
+  background:
+    radial-gradient(7px 3.4px at 50% 36%, #9fe58c 0 92%, transparent 100%) 0 0 / 26px 20px,
+    radial-gradient(7.4px 5.6px at 50% 50%, #3a9a3c 0 92%, transparent 100%) 0 0 / 26px 20px,
+    linear-gradient(180deg, #74cc5f 0%, #5dbb4f 45%, #48a843 100%);
+  box-shadow: inset 0 5px 0 rgba(255, 255, 255, .25);
+}
+.lawn::after {                       /* gentle sunlight over the baseplate */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(255, 255, 210, .22), transparent 70%),
+              linear-gradient(180deg, transparent 50%, rgba(20, 70, 20, .18));
+}
+
+/* flowerbed has no z-index so each flower can sit in front of / behind the couple */
+.flowerbed {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: var(--lawn);
+  pointer-events: none;
+}
+.flower {
+  position: absolute;
+  transform-origin: bottom center;
+  animation: sway var(--d, 3.5s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+  filter: drop-shadow(0 2px 1px rgba(20, 60, 20, .25));
+}
+.flower svg { display: block; width: 100%; height: 100%; }
+@keyframes sway {
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(3deg); }
+}
+
+/* ---------- The couple ---------- */
+.couple {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(var(--lawn) * .42);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--h) * .32);      /* a little distance between them */
+}
+
+.figure {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.figure > svg { display: block; height: 100%; width: auto; overflow: visible; }
+.figure::after {                        /* contact shadow on the baseplate */
+  content: "";
+  position: absolute;
+  left: 14%; right: 14%;
+  bottom: -8px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(20, 60, 20, .35);
+  filter: blur(4px);
+  z-index: -1;
+}
+
+.boy  { height: var(--h); animation: bob 3.4s ease-in-out infinite; }
+.girl { height: calc(var(--h) * var(--girl-ratio)); animation: bob 3.4s ease-in-out infinite .7s; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+.figure .head {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: tilt 6s ease-in-out infinite;
+}
+.girl .head { animation-delay: -2s; animation-duration: 5.2s; }
+@keyframes tilt {
+  0%, 100% { transform: rotate(0deg); }
+  30%      { transform: rotate(-2.5deg); }
+  65%      { transform: rotate(2deg); }
+}
+.figure .eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+.girl .eyes { animation-delay: 1.4s; }
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(.1); }
+}
+
+/* ---------- "Let's ride" — red 2×4 brick button ---------- */
+.ride-start {
+  position: absolute;
+  z-index: 70;                          /* above the flowerbed */
+  left: 50%;
+  bottom: calc(var(--lawn) * .1);
+  transform: translateX(-50%);
+  padding: 16px 34px;
+  border: 0;
+  border-radius: 8px;
+  background: #E3000B;
+  color: #fff;
+  font: 800 clamp(16px, 2.2vw, 20px)/1 system-ui, "Segoe UI", sans-serif;
+  letter-spacing: .03em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+  cursor: pointer;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .4),
+    inset 0 -6px 0 rgba(0, 0, 0, .18),
+    0 6px 0 #A00008,
+    0 12px 22px rgba(0, 0, 0, .3);
+  transition: transform .12s ease, box-shadow .12s ease;
+  animation: rideNudge 2.8s ease-in-out infinite;
+}
+.ride-start::after {                    /* four studs on top */
+  content: "";
+  position: absolute;
+  left: 8%; right: 8%; top: -8px;
+  height: 9px;
+  background: radial-gradient(circle at 50% 70%, #FF3B3B 0 55%, transparent 58%) 0 0 / 25% 100% repeat-x;
+  filter: drop-shadow(0 -1px 0 #B80009);
+}
+.ride-start:hover { transform: translateX(-50%) translateY(-3px); animation-play-state: paused; }
+.ride-start:active {
+  transform: translateX(-50%) translateY(5px);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.4), inset 0 -6px 0 rgba(0,0,0,.18), 0 1px 0 #A00008, 0 4px 8px rgba(0,0,0,.3);
+}
+.ride-start:focus-visible { outline: 3px dashed #fff; outline-offset: 6px; }
+@keyframes rideNudge {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-4px); }
+}
+
+/* ---------- Opening dialogue ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* "Let's ride" waits until the intro is over */
+body.intro .ride-start { opacity: 0; visibility: hidden; pointer-events: none; }
+.ride-start { transition: opacity .5s ease, visibility .5s; }
+
+/* speech bubble: white Lego tile above the speaker's head */
+.say {
+  position: absolute;
+  z-index: 80;
+  bottom: calc(100% + 18px);
+  width: max-content;
+  max-width: min(300px, 62vw);
+  padding: 14px 18px 13px;
+  border-radius: 18px;
+  background: linear-gradient(#ffffff, #f4f7fc);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .9),
+    inset 0 -5px 0 rgba(28, 43, 64, .07),
+    0 5px 0 #c6d0e1,
+    0 14px 26px rgba(8, 20, 45, .25);
+  opacity: 0;
+  transform: translateY(10px) scale(.6);
+  transition: opacity .25s ease, transform .35s cubic-bezier(.3, 1.6, .5, 1);
+  pointer-events: none;
+}
+.say-girl { right: 18%; transform-origin: 80% 100%; }
+.say-boy  { left: 18%;  transform-origin: 20% 100%; }
+.say.on { opacity: 1; transform: none; }
+.say::before {                          /* studs along the top */
+  content: "";
+  position: absolute;
+  left: 14%; right: 14%; top: -8px;
+  height: 10px;
+  background: radial-gradient(ellipse 32% 60% at 50% 62%, #fff 0 92%, transparent 100%) 0 0 / 25% 100% repeat-x;
+  filter: drop-shadow(0 -1.5px 0 #d5ddea);
+}
+.say::after {                           /* tail pointing at the head */
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  width: 22px; height: 18px;
+  background: #f4f7fc;
+  clip-path: polygon(0 0, 100% 0, 30% 100%);
+  filter: drop-shadow(0 3px 0 #c6d0e1);
+}
+.say-girl::after { right: 22%; }
+.say-boy::after  { left: 22%; transform: scaleX(-1); }
+.say-text {
+  margin: 0;
+  color: #1c2b40;
+  font: 700 clamp(15px, 1.7vw, 19px)/1.4 system-ui, "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+  text-wrap: pretty;
+}
+.say.angry { background: linear-gradient(#fff1f1, #ffe1e1); animation: sayShake .45s ease .1s; }
+.say.angry::after { background: #ffe1e1; }
+.say.angry .say-text { color: #b3000a; font-size: clamp(18px, 2.2vw, 24px); }
+@keyframes sayShake {
+  0%, 100% { translate: 0; }
+  20% { translate: -7px; } 40% { translate: 6px; }
+  60% { translate: -4px; } 80% { translate: 3px; }
+}
+
+/* Yes / No — 2×4 bricks */
+.intro-choices {
+  position: absolute;
+  z-index: 70;
+  left: 50%;
+  bottom: calc(var(--lawn) * .1);
+  display: flex;
+  gap: 22px;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.3, 1.6, .5, 1), visibility .35s;
+}
+.intro-choices.on { opacity: 1; visibility: visible; transform: translateX(-50%); }
+.brick-btn {
+  --c: #E84A8A; --c-hi: #FF78AE; --c-side: #A8235C; --ink: #fff;
+  position: relative;
+  min-width: 120px;
+  padding: 16px 30px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--c);
+  color: var(--ink);
+  font: 800 clamp(17px, 2.2vw, 21px)/1 system-ui, "Segoe UI", sans-serif;
+  letter-spacing: .03em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+  cursor: pointer;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .4),
+    inset 0 -6px 0 rgba(0, 0, 0, .18),
+    0 6px 0 var(--c-side),
+    0 12px 22px rgba(0, 0, 0, .3);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .3s ease;
+}
+.brick-no { --c: #F4F6FA; --c-hi: #FFFFFF; --c-side: #A9B4C8; --ink: #2B3A55; text-shadow: none; }
+.brick-btn::after {
+  content: "";
+  position: absolute;
+  left: 8%; right: 8%; top: -8px;
+  height: 9px;
+  background: radial-gradient(circle at 50% 70%, var(--c-hi) 0 55%, transparent 58%) 0 0 / 25% 100% repeat-x;
+  filter: drop-shadow(0 -1px 0 var(--c-side));
+}
+.brick-btn:hover { transform: translateY(-3px); }
+.brick-btn:active {
+  transform: translateY(5px);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.4), inset 0 -6px 0 rgba(0,0,0,.18), 0 1px 0 var(--c-side), 0 4px 8px rgba(0,0,0,.3);
+}
+.brick-btn:focus-visible { outline: 3px dashed #fff; outline-offset: 6px; }
+.brick-yes.only { animation: yesPulse 1.1s ease-in-out infinite; }
+@keyframes yesPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+
+/* "from bro to fiancé" title */
+.intro-title {
+  position: absolute;
+  z-index: 75;
+  left: 50%;
+  top: 14vh;
+  width: min(88vw, 540px);
+  margin: 0;
+  padding: 14px 22px 13px;
+  border-radius: 12px;
+  background: #E84A8A;
+  color: #fff;
+  font: 900 clamp(18px, 2.5vw, 28px)/1.25 system-ui, "Segoe UI", sans-serif;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, .4),
+    inset 0 -6px 0 rgba(0, 0, 0, .16),
+    0 6px 0 #A8235C,
+    0 16px 26px rgba(8, 20, 45, .28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-30px) scale(.8);
+  transition: opacity .4s ease, transform .6s cubic-bezier(.3, 1.6, .5, 1), visibility .4s;
+}
+.intro-title.on { opacity: 1; visibility: visible; transform: translateX(-50%); }
+.intro-title::before {
+  content: "";
+  position: absolute;
+  left: 6%; right: 6%; top: -9px;
+  height: 10px;
+  background: radial-gradient(circle at 50% 70%, #FF78AE 0 55%, transparent 58%) 0 0 / 6.25% 100% repeat-x;
+  filter: drop-shadow(0 -1px 0 #A8235C);
+}
+.intro-title span { text-decoration: line-through; text-decoration-thickness: 3px; opacity: .75; }
+.intro-title em { font-style: normal; color: #FFE45C; }
+
+/* ---------- The ride (3D scene) ---------- */
+.ride {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #cfe8fb;
+}
+.ride[hidden] { display: none; }
+body.riding .scene { visibility: hidden; }   /* meadow sleeps while we ride */
+.ride-stage,
+.ride-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ride-canvas { cursor: grab; touch-action: none; }
+.ride-canvas:active { cursor: grabbing; }
+.ride-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 52%, transparent 55%, rgba(12, 34, 70, .28) 100%);
+}
+.ride-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  font: 600 18px/1.4 system-ui, sans-serif;
+  color: #1c2b40;
+  text-align: center;
+}
+
+/* yellow 1×2 brick button */
+.ride-back {
+  position: absolute;
+  top: 26px;
+  left: 20px;
+  padding: 10px 18px 10px 34px;
+  border: 0;
+  border-radius: 6px;
+  background: #FFD500;
+  color: #3a2a00;
+  font: 800 15px/1 system-ui, "Segoe UI", sans-serif;
+  letter-spacing: .02em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .55),
+    inset 0 -5px 0 rgba(0, 0, 0, .16),
+    0 5px 0 #C9A200,
+    0 10px 18px rgba(0, 0, 0, .25);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.ride-back::before {                    /* back arrow */
+  content: "";
+  position: absolute;
+  left: 15px; top: 50%;
+  width: 8px; height: 8px;
+  border: solid currentColor;
+  border-width: 0 0 3px 3px;
+  transform: translateY(-50%) rotate(45deg);
+}
+.ride-back::after {                     /* studs on top */
+  content: "";
+  position: absolute;
+  left: 14%; right: 14%; top: -7px;
+  height: 8px;
+  background:
+    radial-gradient(circle at 50% 70%, #FFE45C 0 55%, transparent 58%) 0 0 / 50% 100% repeat-x;
+  filter: drop-shadow(0 -1px 0 #E0B800);
+}
+.ride-back:hover { transform: translateY(-2px); }
+.ride-back:active { transform: translateY(4px); box-shadow: inset 0 3px 0 rgba(255,255,255,.55), inset 0 -5px 0 rgba(0,0,0,.16), 0 1px 0 #C9A200, 0 4px 8px rgba(0,0,0,.25); }
+.ride-back:focus-visible { outline: 3px dashed #fff; outline-offset: 5px; }
+
+/* ---------- Game HUD: drive pad, speedometer, hint ---------- */
+.pad {
+  --cap: clamp(62px, 9vw, 86px);
+  position: absolute;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(14px, 2.6vw, 28px);
+  width: max-content;
+  padding: 22px clamp(18px, 3vw, 30px) 14px;
+  border-radius: 10px;
+  /* dark-grey Lego plate with studs */
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,255,255,.14) 0 28%, rgba(0,0,0,.25) 31% 36%, transparent 38%) 0 0 / 22px 22px,
+    linear-gradient(#3b4050, #262a35);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.18),
+    inset 0 -4px 0 rgba(0,0,0,.35),
+    0 7px 0 #171a22,
+    0 18px 34px rgba(8, 20, 45, .45);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pad-btn {
+  --c: #FFD500; --c-dark: #C99A00; --c-light: #FFF09A; --side: #8a6a00; --glow: rgba(255, 213, 0, .8);
+  --shape: polygon(16% 0, 84% 0, 100% 16%, 100% 84%, 84% 100%, 16% 100%, 0 84%, 0 16%);
+  --w: var(--cap); --h: calc(var(--cap) * .86);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  font: 900 italic 13px/1 system-ui, "Segoe UI", sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  touch-action: none;                   /* holding must not scroll or zoom */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Reverse / Go are arrow-shaped keys pointing their way */
+.pad-rev {
+  --c: #1E7BE0; --c-dark: #0B3F86; --c-light: #8FC8FF; --side: #072b5e; --glow: rgba(64, 160, 255, .85);
+  --shape: polygon(30% 0, 94% 0, 100% 10%, 100% 90%, 94% 100%, 30% 100%, 0 50%);
+  --w: calc(var(--cap) * 1.3);
+}
+.pad-go {
+  --c: #1DB954; --c-dark: #0A6B2C; --c-light: #A6F5B9; --side: #06461c; --glow: rgba(60, 230, 120, .85);
+  --shape: polygon(0 10%, 6% 0, 70% 0, 100% 50%, 70% 100%, 6% 100%, 0 90%);
+  --w: calc(var(--cap) * 1.3);
+}
+.pad-key {
+  position: relative;
+  display: block;
+  width: var(--w);
+  height: calc(var(--h) + 8px);
+  filter: drop-shadow(0 0 0 #11141b) drop-shadow(0 10px 10px rgba(0, 0, 0, .35));
+  transition: filter .15s ease;
+}
+.pad-key::before,                       /* side of the key (depth) */
+.pad-cap {
+  position: absolute;
+  left: 0; right: 0;
+  height: var(--h);
+  clip-path: var(--shape);
+}
+.pad-key::before {
+  content: "";
+  top: 8px;
+  background: linear-gradient(var(--side), #05070b);
+}
+.pad-cap {
+  top: 0;
+  display: grid;
+  place-items: center;
+  /* bevelled face: bright top edge, glossy band, darker base */
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0 7%, rgba(255,255,255,.18) 7% 42%, transparent 42%),
+    linear-gradient(180deg, var(--c-light) 0%, var(--c) 48%, var(--c-dark) 100%);
+  box-shadow: inset 0 -7px 0 rgba(0, 0, 0, .22), inset 0 0 0 2px rgba(255, 255, 255, .15);
+  transition: transform .08s ease, filter .15s ease;
+}
+.pad-cap svg {
+  width: calc(var(--cap) * .4);
+  fill: #fff;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .3));
+}
+.pad-rev .pad-cap svg { margin-left: 16%; }   /* keep icons off the arrow tip */
+.pad-go  .pad-cap svg { margin-right: 16%; }
+.pad-label { text-shadow: 0 2px 0 rgba(0,0,0,.5); margin-top: 2px; }
+.pad-btn kbd {
+  position: absolute;
+  top: -14px;
+  right: -8px;
+  z-index: 1;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: #fff;
+  color: #262a35;
+  font: 800 10px/1 system-ui, sans-serif;
+  letter-spacing: 0;
+  box-shadow: 0 2px 0 #9aa3b5;
+  opacity: .85;
+}
+.pad-rev kbd { right: auto; left: 18%; }
+.pad-go kbd  { right: 18%; }
+@media (hover: none) { .pad-btn kbd { display: none; } }
+
+.pad-btn:hover .pad-cap { filter: brightness(1.08) saturate(1.1); }
+.pad-btn:active .pad-cap,
+.pad-btn[aria-pressed="true"] .pad-cap { transform: translateY(6px); }
+.pad-btn[aria-pressed="true"] .pad-key {
+  filter: drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 14px var(--glow)) drop-shadow(0 6px 8px rgba(0, 0, 0, .3));
+}
+.pad-btn[aria-pressed="true"] .pad-label { color: var(--c-light); }
+.pad-go[aria-pressed="true"] .pad-cap,
+.pad-rev[aria-pressed="true"] .pad-cap { animation: padRumble .12s linear infinite; }
+.pad-btn:focus-visible { outline: none; }
+.pad-btn:focus-visible .pad-key { outline: 3px dashed #fff; outline-offset: 8px; }
+.pad-btn.zap .pad-cap svg { animation: padZap .3s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes padRumble {                  /* engine buzz while held */
+  0%, 100% { transform: translateY(6px); }
+  50%      { transform: translateY(6.8px); }
+}
+@keyframes padZap {
+  0%   { transform: scale(.7); }
+  100% { transform: scale(1); }
+}
+
+/* story over: the pad greys out */
+.ride.finished .pad { opacity: .45; filter: grayscale(.8); transition: opacity .6s ease, filter .6s ease; }
+.pad-btn:disabled { cursor: default; }
+
+/* speedometer */
+.hud-speed {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 8px;
+  border-radius: 10px;
+  background: linear-gradient(#2f3442, #1c1f28);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.15), 0 5px 0 #11131a, 0 12px 22px rgba(8,20,45,.35);
+  pointer-events: none;
+}
+.hud-gear {
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 6px;
+  background: #FFD500;
+  color: #3a2a00;
+  font: 900 20px/1 system-ui, sans-serif;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.2), inset 0 2px 0 rgba(255,255,255,.5);
+  transition: background .2s ease, color .2s ease;
+}
+.ride[data-gear="D"] .hud-gear { background: #1DB954; color: #fff; }
+.ride[data-gear="R"] .hud-gear { background: #1E7BE0; color: #fff; }
+.hud-kmh { display: flex; align-items: baseline; gap: 5px; }
+.hud-kmh b {
+  min-width: 2ch;
+  text-align: right;
+  font: 900 italic 30px/1 system-ui, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px rgba(120, 220, 255, .55);
+}
+.hud-kmh small { font: 700 12px/1 system-ui, sans-serif; letter-spacing: .08em; opacity: .7; text-transform: uppercase; }
+
+/* "Press GO" call to action */
+.hud-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + var(--hint-gap, 190px));
+  margin: 0;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: #fff;
+  color: #262a35;
+  font: 900 italic clamp(15px, 2vw, 19px)/1 system-ui, "Segoe UI", sans-serif;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  box-shadow: 0 5px 0 #b8c3d6, 0 12px 22px rgba(8,20,45,.3);
+  transform: translateX(-50%);
+  animation: hintBob 1.6s ease-in-out infinite;
+  transition: opacity .35s ease, transform .35s ease;
+  pointer-events: none;
+}
+.hud-hint b { color: #12a447; }
+/* until the first press, the GO button bounces to invite a click */
+.hud-hint:not(.gone) ~ .pad .pad-go .pad-key { animation: goAttract 1.1s ease-in-out infinite; }
+@keyframes goAttract {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40%      { transform: translateX(6px) scale(1.05); }
+  60%      { transform: translateX(0) scale(.98); }
+}
+.hud-hint.gone { opacity: 0; animation: none; transform: translateX(-50%) translateY(10px) scale(.9); }
+@keyframes hintBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-6px); }
+}
+
+@media (max-width: 640px) {
+  .pad { --cap: 60px; padding: 18px 16px 12px; }
+  .pad-btn { font-size: 11px; }
+  .hud-hint { --hint-gap: 160px; }
+  .hud-speed { top: 20px; right: 14px; padding: 6px 14px 6px 6px; gap: 9px; }
+  .hud-gear { width: 32px; height: 32px; font-size: 16px; }
+  .hud-kmh b { font-size: 24px; }
+}
+
+/* ---------- Her thought bubble (ride) ----------
+   A white Lego tile with studs on top, a coloured year brick on its
+   corner (same colour as that year's milestone cap), trailed by
+   three round studs down to her head. JS positions card + studs.   */
+.thought {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.thought.on { opacity: 1; }
+.thought-card {
+  --year: #FFD500;
+  --year-ink: #3a2a00;
+  position: absolute;
+  left: 0; top: 0;
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - 28px));
+  padding: 24px 24px 18px;
+  border-radius: 20px;
+  background: linear-gradient(#ffffff, #f6f8fc);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .9),
+    inset 0 -6px 0 rgba(28, 43, 64, .07),
+    0 6px 0 #c6d0e1,
+    0 18px 32px rgba(8, 20, 45, .28);
+  will-change: transform;
+}
+.thought-card::before {                 /* studs along the top edge */
+  content: "";
+  position: absolute;
+  left: 22%; right: 8%; top: -9px;
+  height: 11px;
+  background:
+    radial-gradient(ellipse 34% 60% at 50% 62%, #fff 0 92%, transparent 100%) 0 0 / 16.66% 100% repeat-x;
+  filter: drop-shadow(0 -1.5px 0 #d5ddea);
+}
+.thought-year {
+  position: absolute;
+  left: 18px; top: -15px;
+  padding: 6px 11px 7px;
+  border-radius: 6px;
+  background: var(--year);
+  color: var(--year-ink);
+  font: 900 14px/1 system-ui, "Segoe UI", sans-serif;
+  letter-spacing: .06em;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .45),
+    inset 0 -4px 0 rgba(0, 0, 0, .18),
+    0 3px 6px rgba(8, 20, 45, .25);
+  transition: opacity .22s ease, transform .22s ease, background .3s ease;
+}
+.thought-text {
+  margin: 0;
+  color: #1c2b40;
+  font: 600 clamp(15.5px, 1.55vw, 18px)/1.55 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: .005em;
+  text-wrap: pretty;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.thought-card.out .thought-text { opacity: 0; transform: translateY(5px); }
+.thought-card.chapter .thought-year { animation: yearPop .7s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes yearPop {
+  0%   { transform: scale(.4) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.thought-trail i {
+  position: absolute;
+  left: 0; top: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff 0 45%, #eef2f8 75%);
+  box-shadow: 0 3px 0 #c6d0e1, 0 6px 12px rgba(8, 20, 45, .22);
+}
+.thought-trail i:nth-child(1) { width: 20px; height: 20px; }
+.thought-trail i:nth-child(2) { width: 13px; height: 13px; }
+.thought-trail i:nth-child(3) { width: 8px;  height: 8px; box-shadow: 0 2px 0 #c6d0e1; }
+@media (max-width: 640px) {
+  .thought-card { padding: 22px 18px 15px; border-radius: 16px; }
+  .thought-year { font-size: 12.5px; }
+}
+
+/* ---------- Lego heart-iris transition ---------- */
+.brick-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+.brick-wipe.on { pointer-events: auto; visibility: visible; }
+.iris { position: absolute; inset: 0; display: block; }
+.iris #irisRim { filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .3)); }
+.iris-beat {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 176px; height: 160px;
+  margin: -80px 0 0 -88px;
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .2s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35));
+}
+.iris-beat svg { width: 100%; height: 100%; display: block; }
+.brick-wipe.closed .iris-beat {
+  opacity: 1;
+  transform: scale(1);
+  animation: irisBeat .9s ease-in-out infinite .25s;
+}
+@keyframes irisBeat {
+  0%, 100% { transform: scale(1); }
+  15%      { transform: scale(1.18); }
+  30%      { transform: scale(.96); }
+  45%      { transform: scale(1.1); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  :root { --lawn: 30vh; --h: min(38vh, 40vw); }
+  .couple { gap: calc(var(--h) * .2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}

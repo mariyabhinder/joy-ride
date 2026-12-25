@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyride</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="intro">
+  <main class="scene" id="scene">
+    <!-- Sky: brick sun + brick clouds -->
+    <div class="sun" aria-hidden="true">
+      <div class="sun-glow"></div>
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="52" r="42" fill="#E8A400"/>
+        <circle cx="50" cy="48" r="42" fill="#FFCF1F"/>
+        <circle cx="50" cy="48" r="36" fill="none" stroke="#FFE37A" stroke-width="1.5" opacity=".7"/>
+        <g>
+          <circle cx="37" cy="37" r="8" fill="#E8A400"/><circle cx="37" cy="35.5" r="8" fill="#FFD93D"/>
+          <circle cx="63" cy="37" r="8" fill="#E8A400"/><circle cx="63" cy="35.5" r="8" fill="#FFD93D"/>
+          <circle cx="37" cy="61" r="8" fill="#E8A400"/><circle cx="37" cy="59.5" r="8" fill="#FFD93D"/>
+          <circle cx="63" cy="61" r="8" fill="#E8A400"/><circle cx="63" cy="59.5" r="8" fill="#FFD93D"/>
+          <path d="M32 33 a6 6 0 0 1 6-3 M58 33 a6 6 0 0 1 6-3 M32 57 a6 6 0 0 1 6-3 M58 57 a6 6 0 0 1 6-3" fill="none" stroke="#FFF4B8" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <path d="M22 30 Q28 18 42 13" fill="none" stroke="#FFF4B8" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      </svg>
+    </div>
+    <div class="clouds" id="clouds" aria-hidden="true"></div>
+
+    <!-- Brick hills + trees -->
+    <svg id="hills-back" class="hills back" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <svg id="hills-front" class="hills front" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="trees" id="trees" aria-hidden="true"></div>
+
+    <!-- Studded baseplate lawn -->
+    <div class="lawn" aria-hidden="true"></div>
+    <div class="flowerbed" id="flowerbed" aria-hidden="true"></div>
+
+    <!-- The couple -->
+    <div class="couple" id="couple">
+
+      <!-- BOY: classic minifig, navy hoodie, tan legs -->
+      <div class="figure boy" id="boy" role="img" aria-label="Him">
+        <div class="say say-boy" data-say="boy" aria-hidden="true"><p class="say-text"></p></div>
+        <svg viewBox="0 0 220 340" aria-hidden="true">
+          <defs>
+            <linearGradient id="bSkin" x1="0" x2="1">
+              <stop offset="0" stop-color="#DDA300"/>
+              <stop offset=".35" stop-color="#FFD43B"/>
+              <stop offset=".7" stop-color="#FFCD1C"/>
+              <stop offset="1" stop-color="#D69A00"/>
+            </linearGradient>
+            <linearGradient id="bNavy" x1="0" x2="1">
+              <stop offset="0" stop-color="#152B5E"/>
+              <stop offset=".4" stop-color="#24458F"/>
+              <stop offset=".7" stop-color="#1F3D80"/>
+              <stop offset="1" stop-color="#132857"/>
+            </linearGradient>
+            <linearGradient id="bTan" x1="0" x2="1">
+              <stop offset="0" stop-color="#CBB278"/>
+              <stop offset=".4" stop-color="#EAD6A0"/>
+              <stop offset=".7" stop-color="#E2CC94"/>
+              <stop offset="1" stop-color="#C2A96D"/>
+            </linearGradient>
+          </defs>
+
+          <!-- legs -->
+          <rect x="64" y="244" width="44" height="80" rx="3" fill="url(#bTan)"/>
+          <rect x="112" y="244" width="44" height="80" rx="3" fill="url(#bTan)"/>
+          <rect x="104" y="244" width="12" height="38" fill="#C6AE74"/>
+          <rect x="62" y="318" width="48" height="20" rx="3" fill="#D5BF86"/>
+          <rect x="110" y="318" width="48" height="20" rx="3" fill="#D5BF86"/>
+          <rect x="62" y="316" width="48" height="3" fill="#BBA36A" opacity=".7"/>
+          <rect x="110" y="316" width="48" height="3" fill="#BBA36A" opacity=".7"/>
+          <rect x="72" y="252" width="6" height="58" rx="3" fill="#fff" opacity=".28"/>
+          <rect x="120" y="252" width="6" height="58" rx="3" fill="#fff" opacity=".28"/>
+          <!-- hips -->
+          <rect x="62" y="226" width="96" height="20" rx="4" fill="url(#bTan)"/>
+          <rect x="62" y="243" width="96" height="3" fill="#B49A60" opacity=".6"/>
+
+          <!-- torso / hoodie -->
+          <path d="M76 126 H144 Q150 126 151 132 L162 222 Q163 228 157 228 H63 Q57 228 58 222 L69 132 Q70 126 76 126Z" fill="url(#bNavy)"/>
+          <path d="M80 127 Q110 164 140 127" fill="none" stroke="#11265A" stroke-width="8" stroke-linecap="round"/>
+          <path d="M85 128 Q110 156 135 128" fill="none" stroke="#2F55A6" stroke-width="2"/>
+          <path d="M101 143 L99 177" stroke="#AEB8CA" stroke-width="3" stroke-linecap="round"/>
+          <path d="M119 143 L121 177" stroke="#AEB8CA" stroke-width="3" stroke-linecap="round"/>
+          <rect x="96.5" y="175" width="5" height="8" rx="1.5" fill="#8C98AD"/>
+          <rect x="118.5" y="175" width="5" height="8" rx="1.5" fill="#8C98AD"/>
+          <path d="M80 215 L87 191 H133 L140 215" fill="#1B3777" stroke="#0D1E46" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M76 140 L70 200" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".14"/>
+
+          <!-- right arm (viewer's right) -->
+          <g>
+            <line x1="150" y1="138" x2="166" y2="204" stroke="#1D3A7C" stroke-width="26" stroke-linecap="round"/>
+            <line x1="154" y1="138" x2="170" y2="200" stroke="#2E54A5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+            <line x1="167" y1="210" x2="169" y2="222" stroke="#F2C000" stroke-width="11" stroke-linecap="round"/>
+            <path d="M175 242.7 A10 10 0 1 0 165 242.7" fill="none" stroke="#FFCD1C" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <!-- left arm (waves) -->
+          <g class="wave-arm">
+            <line x1="70" y1="138" x2="54" y2="204" stroke="#1D3A7C" stroke-width="26" stroke-linecap="round"/>
+            <line x1="66" y1="138" x2="50" y2="200" stroke="#2E54A5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+            <line x1="53" y1="210" x2="51" y2="222" stroke="#F2C000" stroke-width="11" stroke-linecap="round"/>
+            <path d="M55 242.7 A10 10 0 1 0 45 242.7" fill="none" stroke="#FFCD1C" stroke-width="8" stroke-linecap="round"/>
+          </g>
+
+          <!-- head -->
+          <g class="head">
+            <rect x="90" y="112" width="40" height="16" rx="3" fill="#E2AE00"/>
+            <rect x="68" y="40" width="84" height="78" rx="22" fill="url(#bSkin)"/>
+            <ellipse cx="80" cy="84" rx="4" ry="16" fill="#fff" opacity=".35"/>
+            <!-- face -->
+            <path d="M87 76 Q95 71 103 76" fill="none" stroke="#3B2416" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M117 76 Q125 71 133 76" fill="none" stroke="#3B2416" stroke-width="3.2" stroke-linecap="round"/>
+            <g class="eyes">
+              <circle cx="95" cy="88" r="5.2" fill="#161616"/>
+              <circle cx="125" cy="88" r="5.2" fill="#161616"/>
+              <circle cx="96.8" cy="86.2" r="1.7" fill="#fff"/>
+              <circle cx="126.8" cy="86.2" r="1.7" fill="#fff"/>
+            </g>
+            <path d="M99 100 Q110 109 121 100" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round"/>
+            <!-- wavy hair -->
+            <path d="M61 80 C52 60 55 36 71 24 C80 9 100 5 114 10 C131 4 151 13 157 30 C167 45 165 66 159 81 C155 71 151 63 146 58 C140 65 129 63 123 56 C117 65 103 65 97 57 C91 64 80 63 76 57 C72 65 67 73 61 80 Z" fill="#3A2316"/>
+            <path d="M71 44 Q73 33 82 27" fill="none" stroke="#61402B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M88 24 Q100 15 113 20" fill="none" stroke="#61402B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M122 18 Q139 16 148 31" fill="none" stroke="#61402B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M101 40 Q110 34 118 40" fill="none" stroke="#4E3222" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M80 30 Q90 22 98 22" fill="none" stroke="#8A6248" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- GIRL: long wavy hair, yellow bow, round glasses, daisy dress -->
+      <div class="figure girl" id="girl" role="img" aria-label="Her">
+        <div class="say say-girl" data-say="girl" aria-hidden="true"><p class="say-text"></p></div>
+        <svg viewBox="0 0 220 322" aria-hidden="true">
+          <defs>
+            <linearGradient id="gSkin" x1="0" x2="1">
+              <stop offset="0" stop-color="#E8AE83"/>
+              <stop offset=".38" stop-color="#FBD5B3"/>
+              <stop offset=".7" stop-color="#F6CBA6"/>
+              <stop offset="1" stop-color="#E2A77C"/>
+            </linearGradient>
+            <linearGradient id="gDress" x1="0" x2="1">
+              <stop offset="0" stop-color="#EBC04C"/>
+              <stop offset=".38" stop-color="#FFE48E"/>
+              <stop offset=".7" stop-color="#FBDB78"/>
+              <stop offset="1" stop-color="#E4B744"/>
+            </linearGradient>
+            <radialGradient id="gHair" cx=".5" cy=".15" r=".9">
+              <stop offset="0" stop-color="#6E3E25"/>
+              <stop offset=".45" stop-color="#4A2716"/>
+              <stop offset="1" stop-color="#2E160B"/>
+            </radialGradient>
+            <linearGradient id="gHairSide" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3E2012"/>
+              <stop offset=".6" stop-color="#4E2A18"/>
+              <stop offset="1" stop-color="#633620"/>
+            </linearGradient>
+            <g id="daisy">
+              <path d="M0 2 Q-0.5 7 0.5 11" fill="none" stroke="#5E8A5A" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M0.3 8 Q-4 6 -5 8 Q-3 10 0.3 8Z M0.4 9 Q4 7 5 9 Q3 11 0.4 9Z" fill="#5E8A5A"/>
+              <g fill="#FFFDF4">
+                <circle cx="0" cy="-2.6" r="2"/><circle cx="2.5" cy="-0.8" r="2"/><circle cx="1.6" cy="2.1" r="2"/>
+                <circle cx="-1.6" cy="2.1" r="2"/><circle cx="-2.5" cy="-0.8" r="2"/>
+              </g>
+              <circle r="1.3" fill="#F2B33D"/>
+            </g>
+          </defs>
+
+          <!-- big, curly back hair (reaches the waist) -->
+          <path d="M70 50 C50 58 42 82 50 98 C38 108 38 126 47 134 C36 146 38 162 49 168 C40 180 44 198 57 201 C62 211 77 211 82 202 L84 150 H136 L138 202 C143 211 158 211 163 201 C176 198 180 180 171 168 C182 162 184 146 173 134 C182 126 182 108 170 98 C178 82 170 58 150 50 Z" fill="url(#gHairSide)"/>
+          <g fill="none" stroke="#7E4A2C" stroke-width="2.4" stroke-linecap="round" opacity=".75">
+            <path d="M54 104 q-7 7 -1 14 q6 7 -1 14 M50 142 q-7 7 -1 13 q6 7 -1 14 M55 176 q-5 7 1 13"/>
+            <path d="M166 104 q7 7 1 14 q-6 7 1 14 M170 142 q7 7 1 13 q-6 7 1 14 M165 176 q5 7 -1 13"/>
+          </g>
+
+          <!-- legs + heels -->
+          <rect x="80" y="248" width="26" height="54" rx="2" fill="url(#gSkin)"/>
+          <rect x="114" y="248" width="26" height="54" rx="2" fill="url(#gSkin)"/>
+          <rect x="86" y="256" width="5" height="40" rx="2.5" fill="#fff" opacity=".3"/>
+          <rect x="120" y="256" width="5" height="40" rx="2.5" fill="#fff" opacity=".3"/>
+          <path d="M76 300 H110 V313 Q110 318 105 318 H98 V312 H86 V318 H81 Q76 318 76 313 Z" fill="#F3E3C3"/>
+          <path d="M114 300 H148 V313 Q148 318 143 318 H138 V312 H126 V318 H119 Q114 318 114 313 Z" fill="#F3E3C3"/>
+          <rect x="76" y="300" width="34" height="3" fill="#E2CDA4"/>
+          <rect x="114" y="300" width="34" height="3" fill="#E2CDA4"/>
+          <path d="M93 305 L87 302 V308 Z M93 305 L99 302 V308 Z M131 305 L125 302 V308 Z M131 305 L137 302 V308 Z" fill="#FFF6E2" stroke="#E2CDA4" stroke-width=".8"/>
+
+          <!-- pleated skirt -->
+          <path d="M68 194 H152 L178 252 Q110 266 42 252 Z" fill="url(#gDress)"/>
+          <g stroke-width="1.6" fill="none">
+            <path d="M82 196 L66 256 M96 196 L88 260 M110 196 V262 M124 196 L132 260 M138 196 L154 256" stroke="#E0B13C" opacity=".8"/>
+            <path d="M89 196 L77 258 M117 196 L121 261 M145 196 L166 254" stroke="#FFF1B0" opacity=".8"/>
+          </g>
+          <path d="M42 252 Q110 266 178 252" fill="none" stroke="#DDAE3A" stroke-width="2.5"/>
+          <use href="#daisy" x="62" y="236"/><use href="#daisy" x="82" y="214"/><use href="#daisy" x="100" y="238"/>
+          <use href="#daisy" x="120" y="212"/><use href="#daisy" x="138" y="234"/><use href="#daisy" x="158" y="226"/>
+          <use href="#daisy" x="80" y="244"/><use href="#daisy" x="122" y="246"/>
+
+          <!-- bodice with square neckline -->
+          <path d="M80 128 H140 Q146 128 147 134 L152 188 H68 L73 134 Q74 128 80 128Z" fill="url(#gDress)"/>
+          <path d="M95 128 V144 H125 V128Z" fill="url(#gSkin)" stroke="#E0B13C" stroke-width="2" stroke-linejoin="round"/>
+          <use href="#daisy" x="98" y="160"/><use href="#daisy" x="124" y="166"/>
+          <path d="M78 136 L74 180" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".22"/>
+          <!-- waistband + bow -->
+          <rect x="66" y="184" width="88" height="12" rx="3" fill="#F5CF58"/>
+          <rect x="66" y="184" width="88" height="3" rx="1.5" fill="#FFE896"/>
+          <path d="M110 190 C104 182 94 183 95 190 C94 197 104 198 110 190Z M110 190 C116 182 126 183 125 190 C126 197 116 198 110 190Z" fill="#FFE07A" stroke="#E0B13C" stroke-width="1.4"/>
+          <rect x="106.5" y="186.5" width="7" height="7" rx="2" fill="#F7D35E" stroke="#E0B13C" stroke-width="1.2"/>
+
+          <!-- arms -->
+          <line x1="76" y1="148" x2="62" y2="198" stroke="#F4C8A2" stroke-width="22" stroke-linecap="round"/>
+          <line x1="144" y1="148" x2="158" y2="198" stroke="#F4C8A2" stroke-width="22" stroke-linecap="round"/>
+          <line x1="71" y1="150" x2="59" y2="194" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".3"/>
+          <!-- puff sleeves -->
+          <circle cx="76" cy="142" r="16" fill="#FBD96F"/>
+          <circle cx="144" cy="142" r="16" fill="#FBD96F"/>
+          <path d="M64 140 Q68 130 78 129 M132 132 Q140 127 150 131" fill="none" stroke="#FFF1B0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M62 152 Q76 160 90 152 M130 152 Q144 160 158 152" fill="none" stroke="#E0B13C" stroke-width="2"/>
+          <use href="#daisy" x="146" y="140"/>
+          <!-- wrists + hands + gold bracelet -->
+          <line x1="61" y1="203" x2="59" y2="212" stroke="#E8B48A" stroke-width="10" stroke-linecap="round"/>
+          <line x1="159" y1="203" x2="161" y2="212" stroke="#E8B48A" stroke-width="10" stroke-linecap="round"/>
+          <line x1="153" y1="206" x2="167" y2="204" stroke="#D9A43A" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="154" y1="205" x2="166" y2="203.4" stroke="#FFE08A" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M62.5 231.8 A9 9 0 1 0 53.5 231.8" fill="none" stroke="#F6CBA6" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M166.5 231.8 A9 9 0 1 0 157.5 231.8" fill="none" stroke="#F6CBA6" stroke-width="7.5" stroke-linecap="round"/>
+
+          <!-- head -->
+          <g class="head">
+            <!-- short neck with a soft shadow under the chin -->
+            <rect x="97" y="114" width="26" height="16" rx="4" fill="#F2BE97"/>
+            <path d="M97 117 Q110 123 123 117 V119 Q110 125 97 119Z" fill="#D9976E" opacity=".55"/>
+            <rect x="68" y="44" width="84" height="76" rx="24" fill="url(#gSkin)"/>
+            <ellipse cx="80" cy="92" rx="3.5" ry="12" fill="#fff" opacity=".35"/>
+
+            <!-- thin arched brows -->
+            <path d="M86 68 Q93 63.5 101 66.5" fill="none" stroke="#5A321E" stroke-width="2" stroke-linecap="round"/>
+            <path d="M119 66.5 Q127 63.5 134 68" fill="none" stroke="#5A321E" stroke-width="2" stroke-linecap="round"/>
+            <!-- big dark sparkly eyes with lashes -->
+            <g class="eyes">
+              <ellipse cx="95" cy="85" rx="6.4" ry="7.6" fill="#24120A"/>
+              <ellipse cx="125" cy="85" rx="6.4" ry="7.6" fill="#24120A"/>
+              <ellipse cx="95" cy="86.6" rx="4.4" ry="5" fill="#5C3018"/>
+              <ellipse cx="125" cy="86.6" rx="4.4" ry="5" fill="#5C3018"/>
+              <circle cx="95" cy="87" r="2.3" fill="#24120A"/>
+              <circle cx="125" cy="87" r="2.3" fill="#24120A"/>
+              <circle cx="97.4" cy="81.8" r="2.6" fill="#fff"/>
+              <circle cx="127.4" cy="81.8" r="2.6" fill="#fff"/>
+              <circle cx="92.8" cy="89" r="1.1" fill="#fff"/>
+              <circle cx="122.8" cy="89" r="1.1" fill="#fff"/>
+              <path d="M88.8 80 L85.2 77.6 M90 77.8 L88 74.4 M131.2 80 L134.8 77.6 M130 77.8 L132 74.4" stroke="#24120A" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <!-- thin dark round glasses -->
+            <g fill="none" stroke="#3E2A1E" stroke-width="1.7">
+              <circle cx="95" cy="85" r="13" fill="rgba(255,255,255,.08)"/>
+              <circle cx="125" cy="85" r="13" fill="rgba(255,255,255,.08)"/>
+              <path d="M108 84 Q110 82 112 84"/>
+              <path d="M82 83 L70 80 M138 83 L150 80" stroke-linecap="round"/>
+            </g>
+            <path d="M86.5 79 Q89 76 92.5 75.6 M116.5 79 Q119 76 122.5 75.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+            <!-- tiny nose, peachy cheeks, big happy smile -->
+            <path d="M109 94.5 Q108.2 97.6 111 98" fill="none" stroke="#D49670" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse class="blush" cx="83" cy="101" rx="7" ry="4.2" fill="#F39A82" opacity=".45"/>
+            <ellipse class="blush" cx="137" cy="101" rx="7" ry="4.2" fill="#F39A82" opacity=".45"/>
+            <path d="M99 102 Q111 118.5 124 101.5 Q111 105.5 99 102Z" fill="#7E2626" stroke="#6A1E1E" stroke-width="1" stroke-linejoin="round"/>
+            <path d="M100.6 102.6 Q111 105.8 122.6 102.3 L121.4 105.4 Q111 108.2 101.8 105.6Z" fill="#fff"/>
+            <path d="M105 111 Q111.5 107.5 118 110.5 Q111.5 115.5 105 111Z" fill="#E2646C"/>
+
+            <!-- crown with a centre part, framing the face -->
+            <path d="M62 106 C57 66 74 23 110 21 C146 23 163 66 158 106 C155 91 152 80 148 71 C142 60 128 52 112 50 Q110 51.5 108 50 C92 52 78 60 72 71 C68 80 65 91 62 106Z" fill="url(#gHair)"/>
+            <path d="M110 22 Q108.6 36 110 50" fill="none" stroke="#2A1309" stroke-width="2" stroke-linecap="round"/>
+            <!-- curly lock in front of her left shoulder (viewer's left), to the waist -->
+            <path d="M63 96 C54 106 52 120 58 128 C47 136 47 150 56 157 C45 166 47 183 58 187 C51 197 58 207 68 205 C77 207 81 198 78 190 C87 184 85 172 79 166 C87 158 85 146 79 140 C85 130 81 118 75 110 C77 102 73 96 69 94Z" fill="url(#gHairSide)"/>
+            <!-- shorter curls on the other side -->
+            <path d="M157 96 C166 106 168 120 162 128 C173 136 173 150 165 157 C169 166 162 175 154 171 C149 165 145 158 148 150 C141 144 141 132 148 126 C141 118 143 106 150 100Z" fill="url(#gHairSide)"/>
+            <!-- curl texture + glossy shine -->
+            <g fill="none" stroke="#6E3E25" stroke-width="2" stroke-linecap="round" opacity=".9">
+              <path d="M108 26 Q92 30 82 44 M112 26 Q128 30 138 44 M70 70 Q64 84 65 98 M150 70 Q156 84 155 98"/>
+              <path d="M66 104 q-6 7 0 13 q6 7 0 14 q-7 7 -1 14 q7 7 0 14 q-6 7 0 14 q5 6 0 12"/>
+              <path d="M155 104 q6 7 0 13 q-6 7 0 14 q7 7 1 14"/>
+            </g>
+            <g fill="none" stroke="#7E4A2C" stroke-width="1.6" stroke-linecap="round" opacity=".8">
+              <path d="M72 116 q-5 6 0 12 q5 6 -1 12 M71 172 q-5 6 0 12"/>
+              <path d="M152 136 q-5 6 1 12"/>
+            </g>
+            <path d="M80 42 Q93 30 106 27" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".28"/>
+            <path d="M115 27 Q128 30 137 38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".2"/>
+
+            <!-- yellow bow on the upper left, like the reference -->
+            <g transform="translate(74 40) rotate(-32) scale(1.12)">
+              <path d="M0 2 L-6 20 L-1 17 L1 22 L4 4Z M2 2 L10 18 L13 13 L17 16 L6 2Z" fill="#F3C94B"/>
+              <path d="M0 0 C-6 -14 -24 -12 -22 0 C-24 12 -6 14 0 0Z" fill="#FFDD6A"/>
+              <path d="M0 0 C6 -14 24 -12 22 0 C24 12 6 14 0 0Z" fill="#FFDD6A"/>
+              <path d="M-4 -2 C-9 -8 -17 -7 -17 -2 M4 -2 C9 -8 17 -7 17 -2" fill="none" stroke="#FFF2B4" stroke-width="2" stroke-linecap="round"/>
+              <path d="M0 0 C-6 -14 -24 -12 -22 0 C-24 12 -6 14 0 0Z M0 0 C6 -14 24 -12 22 0 C24 12 6 14 0 0Z" fill="none" stroke="#E0B13C" stroke-width="1.2"/>
+              <rect x="-4.5" y="-5" width="9" height="10" rx="3" fill="#F7D35E" stroke="#E0B13C" stroke-width="1.2"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="fx" id="fx" aria-hidden="true"></div>
+
+    <!-- Opening dialogue (js/intro.js) -->
+    <h1 class="intro-title" id="intro-title">Let's start the journey from <span>bro</span> to <em>fiancé</em></h1>
+    <div class="intro-choices" id="intro-choices" role="group" aria-label="Your answer">
+      <button class="brick-btn brick-yes" type="button" data-answer="yes">Yes</button>
+      <button class="brick-btn brick-no" type="button" data-answer="no">No</button>
+    </div>
+    <p class="sr-only" id="intro-live" aria-live="polite"></p>
+
+    <button class="ride-start" type="button" data-ride-start>Let's ride</button>
+  </main>
+
+  <!-- The ride (3D). Start it from any element with data-ride-start,
+       or call joyride.startRide() -->
+  <section class="ride" id="ride" hidden aria-label="The two of them riding a scooter down the road">
+    <div class="ride-stage" id="ride-stage"></div>
+    <div class="ride-vignette" aria-hidden="true"></div>
+    <button class="ride-back" type="button" data-ride-end>Back</button>
+
+    <!-- Game HUD: speedometer + drive controls (also ← → / A D, Space) -->
+    <div class="hud-speed" aria-hidden="true">
+      <span class="hud-gear" data-gear-label>P</span>
+      <span class="hud-kmh"><b data-kmh>0</b><small>km/h</small></span>
+    </div>
+    <p class="hud-hint" data-hud-hint>Hold <b>GO</b> to ride!</p>
+    <div class="pad" role="group" aria-label="Ride controls">
+      <button class="pad-btn pad-rev" type="button" data-drive="-1" aria-pressed="false" aria-label="Reverse">
+        <span class="pad-key"><span class="pad-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5 4 12l9 7zM21 5l-9 7 9 7z"/></svg></span></span>
+        <span class="pad-label">Reverse</span><kbd>←</kbd>
+      </button>
+      <button class="pad-btn pad-pause" type="button" data-drive="0" aria-pressed="true" aria-label="Pause">
+        <span class="pad-key"><span class="pad-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="14" y="4.5" width="4.5" height="15" rx="1.2"/></svg></span></span>
+        <span class="pad-label">Pause</span><kbd>Space</kbd>
+      </button>
+      <button class="pad-btn pad-go" type="button" data-drive="1" aria-pressed="false" aria-label="Go forward">
+        <span class="pad-key"><span class="pad-cap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l9 7-9 7zM11 5l9 7-9 7z"/></svg></span></span>
+        <span class="pad-label">Go</span><kbd>→</kbd>
+      </button>
+    </div>
+  </section>
+
+  <!-- Heart-iris transition between the scenes -->
+  <div class="brick-wipe" id="brick-wipe" aria-hidden="true"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/intro.js"></script>
+</body>
+</html>
