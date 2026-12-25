@@ -387,7 +387,10 @@
     if (ride.finished && !rideEl.classList.contains("finished")) {
       rideEl.classList.add("finished");   // story over: the scooter has pulled up for good
       releaseAll();
-      padBtns.forEach((b) => { b.disabled = true; });
+      padBtns.forEach((b) => { if (+b.dataset.drive > 0) b.disabled = true; });   // only "Go" is off; reverse stays
+    } else if (!ride.finished && rideEl.classList.contains("finished")) {
+      rideEl.classList.remove("finished");   // reversed back into the story
+      padBtns.forEach((b) => { b.disabled = false; });
     }
     const kmh = Math.abs(Math.round(ride.kmh || 0));
     if (kmhEl.textContent !== String(kmh)) kmhEl.textContent = kmh;
@@ -399,7 +402,7 @@
   let holds = [];                       // [{ src, dir }] oldest → newest
   const applyHolds = () => setDrive(holds.length ? holds[holds.length - 1].dir : 0);
   function press(src, dir) {
-    if (ride && ride.finished) return;
+    if (ride && ride.finished && dir > 0) return;
     holds = holds.filter((h) => h.src !== src);
     holds.push({ src, dir });
     applyHolds();

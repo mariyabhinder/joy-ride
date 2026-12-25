@@ -44,7 +44,7 @@
 
   noBtn.addEventListener("click", () => {
     // both buttons stay; only "Yes" moves the story on
-    say("girl", "Maar khaavo che?", "angry");
+    say("girl", "Maar khaavo che? Chup chap yes par click kar.", "angry");
     yesBtn.classList.add("only");
   });
 

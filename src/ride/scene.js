@@ -10,6 +10,10 @@ import { Effects } from "./fx.js";
 import { ThoughtBubble } from "./thought.js";
 import { STORY } from "./story.js";
 
+const PAINT = {
+  red: new THREE.Color("#D4161E"), redDark: new THREE.Color("#9E0F15"),
+  black: new THREE.Color("#18181b"), blackDark: new THREE.Color("#0b0b0d"),
+};
 const END_HOLD = 3.5;       // seconds the last line shows before the scooter pulls up for good
 
 const CRUISE = 20;          // studs per second (~28 km/h at minifig scale)
@@ -186,7 +190,7 @@ export class RideScene {
   /** -1 = reverse, 0 = pause (brake to a stop), 1 = forward */
   setDrive(dir) {
     dir = Math.sign(dir) || 0;
-    if (this.finished) dir = 0;          // the story is over: stay stopped
+    if (this.finished && dir > 0) dir = 0;   // the story is over: no further forward, reverse still allowed
     if (dir === this.drive) return;
     this.drive = dir;
     this.driveT = 0;
@@ -386,7 +390,21 @@ export class RideScene {
       this.effects.heartBurst(p, 5);
     }
 
+    /* ---- from 2026 on the scooter is painted black (eases over ~1s, both ways) ---- */
+    {
+      const line = STORY.lines[Math.max(0, this.thought.index)];
+      const black = line && line.year >= 2026;
+      const k = 1 - Math.exp(-dt * 3);
+      this.scooter.paint.color.lerp(black ? PAINT.black : PAINT.red, k);
+      this.scooter.paintDark.color.lerp(black ? PAINT.blackDark : PAINT.redDark, k);
+    }
+
     /* ---- the end: once the last line has been up a few seconds, brake to a stop ---- */
+    if (this.finished && this.thought.index < STORY.lines.length - 1) {
+      // reversed back into the story: forward is allowed again (and the ending replays)
+      this.finished = false;
+      this.endT = 0;
+    }
     if (!this.finished) {
       const onLast = this.thought.shown && this.thought.index === STORY.lines.length - 1;
       this.endT = onLast ? this.endT + dt : 0;

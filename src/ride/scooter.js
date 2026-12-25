@@ -100,8 +100,9 @@ export function buildScooter() {
   const body = new THREE.Group();    // everything sprung (rides on the suspension)
   root.add(body);
 
-  const paint = plastic("#D4161E", { roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 });
-  const paintDark = plastic("#9E0F15", { roughness: 0.3, clearcoat: 0.8 });
+  // own (uncached) copies: the paint is recoloured mid-story (red → black in 2026)
+  const paint = plastic("#D4161E", { roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 }).clone();
+  const paintDark = plastic("#9E0F15", { roughness: 0.3, clearcoat: 0.8 }).clone();
   const black = plastic("#1d1e22", { roughness: 0.5, clearcoat: 0.2 });
   const grey = plastic("#5b5f68", { roughness: 0.45, metalness: 0.2 });
   const seatMat = plastic("#2a2120", { roughness: 0.55, clearcoat: 0.35, clearcoatRoughness: 0.4 });
@@ -383,5 +384,5 @@ export function buildScooter() {
 
   root.traverse((o) => { if (o.isMesh && o.castShadow === undefined) o.castShadow = true; });
 
-  return { root, body, steer, wheels: [rear, front], tail, headlight: head };
+  return { root, body, steer, wheels: [rear, front], tail, headlight: head, paint, paintDark };
 }

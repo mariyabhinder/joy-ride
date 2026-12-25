@@ -610,7 +610,7 @@ body.riding .scene { visibility: hidden; }   /* meadow sleeps while we ride */
 }
 
 /* story over: the pad greys out */
-.ride.finished .pad { opacity: .45; filter: grayscale(.8); transition: opacity .6s ease, filter .6s ease; }
+.ride.finished .pad-go { opacity: .45; filter: grayscale(.8); transition: opacity .6s ease, filter .6s ease; }
 .pad-btn:disabled { cursor: default; }
 
 /* speedometer */
