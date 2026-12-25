@@ -6,8 +6,8 @@
    ========================================================== */
 
 export const CRUISE_STUDS = 20;   // keep in step with CRUISE in scene.js
-const SEC_BASE = 1.0;             // seconds every line stays, plus…
-const SEC_PER_WORD = 0.24;        // …average reading time (~250 words a minute)
+const SEC_BASE = 0.7;             // seconds every line stays, plus…
+const SEC_PER_WORD = 0.19;        // …average reading time (~315 words a minute)
 export const STONE_LEAD = 10;     // a chapter's first line appears this far before its stone
 
 export const CHAPTERS = [

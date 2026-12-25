@@ -77,7 +77,7 @@ export class ThoughtBubble {
     clearTimeout(this._swapT);
     if (instant) return apply();
     this.card.classList.add("out");
-    this._swapT = setTimeout(apply, 220);
+    this._swapT = setTimeout(apply, 150);
   }
 
   /** float above her head, kept inside the screen, trail pointing at her */
